@@ -22,6 +22,10 @@ function load(){
    for(const b of base){
     const r=x.find(v=>v.id===b.id);
     if(!r){x.push(clone(b));continue}
+    if(b.id==='pizza-teglia-caputo-500'){
+     r.cookedWeight=550;
+     r.rawWeight=856.4;
+    }
     // Migra soltanto le ricette preinstallate rimaste incomplete;
     // non cancellare note, preparazioni modificate o ingredienti personali.
     if(b.id==='pane' && Array.isArray(r.ingredients) && r.ingredients.length===0){
@@ -96,6 +100,7 @@ const NUTRITION_REFERENCE={
  sugar:{n:[392,0,100,0,0,0],source:'https://www.alimentinutrizione.it/tabelle-nutrizionali/201500',label:'CREA zucchero',kind:'generico'},
  starch:{n:[354,0.3,88,0,0,0.6],source:'https://datafood.ch/it/alimento/fecola-di-mais/',label:'Banca dati svizzera amido di mais',kind:'generico'},
  olive:{n:[900,0,0,100,11.9,0],source:'https://datafood.ch/it/alimento/olio-d-oliva/',label:'Banca dati svizzera olio oliva (tipo olio da confermare)',kind:'riferimento'},
+ caputoPizza:{n:[354,12.5,72,1,0.2,3],source:'',label:'Valori nutrizionali Caputo Pizzeria (riferimento prodotto)',kind:'riferimento'},
  water:{n:[0,0,0,0,0,0],source:'',label:'Acqua',kind:'composizione'},
  salt:{n:[0,0,0,0,0,0],source:'',label:'Sale',kind:'composizione'}
 };
@@ -107,6 +112,7 @@ function nutritionReference(name){
  else if(n.includes('yogurt greco'))key='greek';
  else if(n.includes('whey bulk'))key='whey';
  else if(n.includes('soia secca')||n.includes('soia testurizzata'))key='soy';
+ else if(n.includes('caputo')&&n.includes('pizzeria'))key='caputoPizza';
  else if(n.includes('farina d’avena')||n.includes("farina d'avena"))key='oat';
  else if(n.includes('farina integrale'))key='whole';
  else if(n.includes('farina 00'))key='flour00';
@@ -122,8 +128,8 @@ function nutritionReference(name){
  else if(n.includes('zucchero'))key='sugar';
  else if(n.includes('amido di mais'))key='starch';
  else if(n.includes('olio'))key='olive';
- else if(n==='acqua')key='water';
- else if(n==='sale')key='salt';
+ else if(n.includes('acqua'))key='water';
+ else if(n.includes('sale'))key='salt';
  if(!key)return null;
  const d=NUTRITION_REFERENCE[key];
  return {nutrition:Object.fromEntries(nutrientKeys.map(([k],i)=>[k,d.n[i]])),source:d.source,label:d.label,kind:d.kind};
